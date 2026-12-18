@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "@fontsource/hedvig-letters-serif/400.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+:root{--oxblood:#280505;--red:#FF3038;--black:#080808;--ivory:#F4F1EB;
+ --serif:'Hedvig Letters Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+ --edge:clamp(16px,2vw,32px)}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--black);color:var(--ivory);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.stage{position:relative;width:100%;height:100svh;overflow:hidden;background:var(--oxblood)}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.scene:first-child{visibility:visible}
+.serif{font-family:var(--serif);font-weight:400;line-height:.85}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+.abs{position:absolute}.mask{overflow:hidden}
+.overlay{position:absolute;inset:0;z-index:50;pointer-events:none;color:var(--ink,#080808)}
+.overlay>div{position:absolute;padding:var(--edge);white-space:pre-line}
+.overlay .tl{top:0;left:0}.overlay .tr{top:0;right:0;text-align:right}.overlay .bl{bottom:0;left:0}.overlay .br{bottom:0;right:0;text-align:right}
+.ui{position:absolute;z-index:60;left:50%;bottom:var(--edge);transform:translateX(-50%);display:flex;gap:20px}
+.ui button,.ui a{font:inherit;background:none;border:0;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px}
+.skip{position:absolute;left:-999px;z-index:100;background:var(--ivory);color:var(--black);padding:8px}.skip:focus{left:8px;top:8px}
+.panel-dialog{position:fixed;inset:0;z-index:90;background:var(--black);color:var(--ivory);overflow:auto;padding:calc(var(--edge)*3) var(--edge)}
+.bigA{font-size:92svh;color:var(--red);left:50%;top:50%;transform-origin:50% 60%}
+.cap{max-width:22ch}
+.pad{padding:var(--edge)}
+.wm{font-size:clamp(40px,10.6vw,260px);white-space:nowrap;line-height:.9}
+@media(max-width:768px){.wm{white-space:normal;font-size:clamp(48px,23vw,220px)}.mono{font-size:10px}}
+.reduced section{padding:48px var(--edge);border-bottom:1px solid #fff3}
+.stage{--fw:min(33vw,56svh);--fh:calc(var(--fw)*1.25)}
+@media(max-width:768px){.stage{--fw:min(68vw,56svh)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
